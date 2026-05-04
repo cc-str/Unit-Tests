@@ -10,23 +10,36 @@ class Validate:
   
   @staticmethod
   def minor(age):
-    if age > 17:
+    try:
+      age = int(age)
+      if age > 17:
+        return False
+      return True
+    except Exception as e:
       return False
-    return True
   
   @staticmethod 
-  def email(input):
-    if "@" in input and "." in input:
+  def email(input_str):
+    email_pattern = r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$" 
+    if isinstance(input_str, str) and re.match(email_pattern, input_str):
       return True
     return False
   
   @staticmethod
   def is_lat(number):
-    return number >= -90 and number <= 90
+    try:
+      val = float(number)
+      return val >= -90 and val <= 90
+    except (ValueError, TypeError):
+      return False
   
   @staticmethod
   def is_lng(number):
-    return number >= -180 and number <= 180
+    try:
+      val = float(number)
+      return val >= -180 and val <= 180
+    except (ValueError, TypeError):
+      return False
   
   @staticmethod
   def is_domain(input):
@@ -88,8 +101,11 @@ class Validate:
   TODO: Implement IP validation. Consider white-list, regex.
   '''
   @staticmethod
-  def ip(input) -> bool:
-    return True
+  def ip(input_str) -> bool:
+      ipv4_pattern = r"^(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+      if isinstance(input_str, str) and re.match(ipv4_pattern, input_str):
+          return True
+      return False
   
   '''
   TODO: Implement MAC address validation. Consider white-list, regex.
@@ -97,12 +113,19 @@ class Validate:
   allow : - and whitespaces
   '''
   @staticmethod
-  def mac(input) -> bool:
-    return True
+  def mac(input_str) -> bool:
+      mac_pattern = r"^(?:[0-9A-Fa-f]{2}[:\-\s]){5}[0-9A-Fa-f]{2}$|^[0-9A-Fa-f]{12}$"
+      if isinstance(input_str, str) and re.match(mac_pattern, input_str):
+        return True
+      return False
   
   '''
   TODO: Implement md5 validation. Consider white-list, regex.
   '''
   @staticmethod
-  def md5(input) -> bool:
-    return True
+  def md5(input_str) -> bool:
+      # Matches exactly 32 hex characters
+      md5_pattern = r"^[0-9a-fA-F]{32}$"
+      if isinstance(input_str, str) and re.match(md5_pattern, input_str):
+          return True
+      return False
